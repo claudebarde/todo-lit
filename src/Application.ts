@@ -1,4 +1,4 @@
-import { LitElement, css, html } from "lit";
+import { LitElement, css, html, svg } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import "./Todos";
 import "./TodosDone";
@@ -23,8 +23,21 @@ export class TodosApp extends LitElement {
 
     .todos-container {
       display: flex;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 2rem;
+    }
+
+    input[type="text"] {
+      padding: 0.5rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      cursor: pointer;
     }
   `;
 
@@ -50,8 +63,23 @@ export class TodosApp extends LitElement {
   }
 
   render() {
+    const flameIcon = svg`
+      <svg
+        viewBox="0 0 160 200"
+        width="32"
+        height="32"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill="#324fff"
+          d="M80 0L40 40v80l40-40V0zm0 80v80l40-40V40L80 80zm40 40v80l40-40V80l-40 40zm-80 0L0 80v80l40 40v-80z"
+        />
+      </svg>
+    `;
+
     return html`
-      <h1>Todos List</h1>
+      <h1>Todos List ${flameIcon}</h1>
       <div>
         <input
           type="text"
@@ -76,6 +104,7 @@ export class TodosApp extends LitElement {
         ></todos-list>
         <todos-done .todos=${this.todos.filter(todo => todo.done)}></todos-done>
       </div>
+      <button @click=${() => (this.todos = [])}>Clear All</button>
     `;
   }
 }
